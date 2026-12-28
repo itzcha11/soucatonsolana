@@ -18,14 +18,14 @@
     <g class="breathe"><ellipse class="fur" cx="112" cy="102" rx="66" ry="32"/></g>
     <path class="seal" d="M28 90L30 56l24 20zM90 90l-2-34-24 20z"/>
     <circle class="fur" cx="59" cy="100" r="33"/><ellipse class="seal" cx="59" cy="110" rx="20" ry="17"/>
-    <path d="M40 96q7 6 14 0M66 96q7 6 14 0" fill="none" stroke="#4b362e" stroke-width="3" stroke-linecap="round"/>
+    <path class="sleep-closed-eyes" d="M40 96q7 6 14 0M66 96q7 6 14 0" fill="none" stroke="#4b362e" stroke-width="3" stroke-linecap="round"/><g class="sleep-eyes"><ellipse cx="47" cy="96" rx="5" ry="6" fill="#93c9f2"/><ellipse cx="73" cy="96" rx="5" ry="6" fill="#93c9f2"/><ellipse cx="47" cy="97" rx="2" ry="3.5" fill="#17121a"/><ellipse cx="73" cy="97" rx="2" ry="3.5" fill="#17121a"/></g>
     <path class="pink" d="M54 106h10l-5 5z"/>
     <text class="zzz" x="98" y="48">z z</text></svg>`;
 
   const sleeper = document.querySelector('[data-sleeper]');
   sleeper.innerHTML = `<button type="button" class="footer-cat-button sleeper-button" aria-label="Wake the sleeping kitten">
     <span class="footer-cat-message" role="status">I'm sleeping!</span>
-    <span class="sleeper-art">${sleeping.replace('</svg>', '<path class="sleep-eyes" d="M40 96q7-5 14 0M66 96q7-5 14 0" fill="none" stroke="#4b362e" stroke-width="3" stroke-linecap="round"/></svg>')}</span>
+    <span class="sleeper-art">${sleeping.replace('</svg>', '<path class="sleep-eyes" d="" fill="none" stroke="#4b362e" stroke-width="3" stroke-linecap="round"/></svg>')}</span>
   </button>`;
   const sleeperButton = sleeper.querySelector('button');
   let sleeperTimer;
@@ -42,7 +42,7 @@
 
   // Footer: a kitten watching the moon, and a yarn ball to bat about.
   const watcher = document.querySelector('[data-watcher]');
-  watcher.innerHTML = `<button type="button" class="footer-cat-button watcher-button" aria-label="Say hello to the kitten">
+  watcher.innerHTML = `<div class="watcher-art">
     <span class="footer-cat-message" role="status">Nyaa-chan!</span>
     <svg class="cat" viewBox="0 0 200 170" role="img" aria-label="A kitten sitting with its back turned, tail swishing">
       <path class="sway" d="M128 152c46 8 62-18 46-46" fill="none" stroke="#4b362e" stroke-width="15" stroke-linecap="round"/>
@@ -52,14 +52,14 @@
       <path d="M100 24c-12 0-22 5-27 12 8 10 18 14 27 14s19-4 27-14c-5-7-15-12-27-12z" fill="#b99c80" opacity=".55"/>
       <ellipse class="seal" cx="78" cy="162" rx="15" ry="7"/><ellipse class="seal" cx="122" cy="162" rx="15" ry="7"/>
     </svg>
-  </button>`;
-  const watcherButton = watcher.querySelector('button');
-  let watcherTimer;
-  watcherButton.addEventListener('click', () => {
-    watcherButton.classList.add('message-show');
-    clearTimeout(watcherTimer);
-    watcherTimer = setTimeout(() => watcherButton.classList.remove('message-show'), 1800);
-  });
+  </div>`;
+  const watcherMessage = watcher.querySelector('.watcher-message');
+  function showWatcherMessage() {
+    watcherMessage.classList.add('message-show');
+    setTimeout(() => watcherMessage.classList.remove('message-show'), 1900);
+    setTimeout(showWatcherMessage, 14000 + Math.random() * 12000);
+  }
+  setTimeout(showWatcherMessage, 7000 + Math.random() * 7000);
   const yarn = document.querySelector('[data-yarn]');
   yarn.addEventListener('click', () => yarn.classList.toggle('rolled'));
 
