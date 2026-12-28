@@ -90,7 +90,7 @@ h2 [data-total-views] { font-variant-numeric: tabular-nums; }
 .reel blockquote small { justify-self: start; font-size: .78rem; }
 /* color-scheme: normal stops a white box behind X's iframe on a dark page */
 .frame, .frame iframe { color-scheme: normal; }
-.frame { position: relative; height: 420px; overflow: hidden; border-radius: 12px; background: #15202b; }
+.frame { position: relative; height: 420px; overflow: hidden; }
 .frame .inner { position: absolute; top: 0; left: 50%; transform: translateX(-50%); transform-origin: top center; }
 .frame .twitter-tweet { margin: 0 !important; }
 .frame .fallback { position: absolute; inset: 0; display: grid; place-content: center; background: var(--raised); border-radius: 12px; }

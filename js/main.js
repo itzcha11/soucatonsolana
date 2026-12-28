@@ -25,14 +25,17 @@
   const MAX = 520;
   function fit() {
     const frames = [...document.querySelectorAll('.frame')];
-    const inners = frames.map(f => f.querySelector('.inner'));
-    if (!inners.some(i => i?.offsetHeight)) return;
-    const height = Math.min(MAX, Math.max(...inners.map(i => i?.offsetHeight || 0)));
-    frames.forEach((frame, n) => {
-      const inner = inners[n];
-      if (!inner) return;
-      frame.style.height = `${height}px`;
-      inner.style.transform = `translateX(-50%) scale(${Math.min(1, height / inner.offsetHeight)})`;
+    const boxes = frames.map(frame => {
+      const inner = frame.querySelector('.inner');
+      if (!inner?.offsetHeight) return null;
+      const scale = Math.min(1, frame.clientWidth / inner.offsetWidth, MAX / inner.offsetHeight);
+      return { frame, inner, scale, height: inner.offsetHeight * scale };
+    }).filter(Boolean);
+    if (!boxes.length) return;
+    const tallest = Math.max(...boxes.map(b => b.height));
+    boxes.forEach(({ frame, inner, scale }) => {
+      frame.style.height = `${tallest}px`;
+      inner.style.transform = `translateX(-50%) scale(${scale})`;
     });
   }
   const sizes = new ResizeObserver(fit);
@@ -46,7 +49,7 @@
     s.onload = () => window.twttr.ready(t => document.querySelectorAll('[data-embed]').forEach(async frame => {
       const inner = document.createElement('div');
       inner.className = 'inner';
-      inner.style.width = `${Math.max(220, Math.min(400, frame.clientWidth))}px`;
+      inner.style.width = `${Math.max(250, Math.min(400, frame.clientWidth))}px`;
       frame.append(inner);
       const el = await t.widgets.createTweet(frame.dataset.embed, inner, { theme: 'dark', dnt: true, conversation: 'none' });
       if (!el) { inner.remove(); return; }
