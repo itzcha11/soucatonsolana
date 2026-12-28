@@ -40,7 +40,7 @@ section.hero { padding-block: clamp(2.5rem, 6vw, 5rem) 3rem; }
 h1 { font-size: clamp(3.6rem, 10vw, 7.5rem); letter-spacing: -.035em; }
 .jp { font: 700 1.6rem "Zen Maru Gothic", sans-serif; color: var(--gold); margin: .2rem 0 1rem; }
 .lede { font-size: 1.2rem; max-width: 46ch; margin: 0 0 1.5rem; }
-.views { margin: 0 0 1.5rem; color: var(--muted); }
+.views { margin: 0 0 1.5rem; color: var(--muted); font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; }
 .views strong { display: block; font: 750 clamp(2.4rem, 5vw, 3.4rem)/1.1 var(--display); color: var(--cream); font-variant-numeric: tabular-nums; }
 .status { display: block; font-size: .85rem; }
 .status.live::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; border-radius: 50%; background: #7fdd9c; }
