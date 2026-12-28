@@ -46,7 +46,7 @@
     s.onload = () => window.twttr.ready(t => document.querySelectorAll('[data-embed]').forEach(async frame => {
       const inner = document.createElement('div');
       inner.className = 'inner';
-      inner.style.width = `${Math.max(250, Math.min(400, frame.clientWidth))}px`;
+      inner.style.width = `${Math.max(220, Math.min(400, frame.clientWidth))}px`;
       frame.append(inner);
       const el = await t.widgets.createTweet(frame.dataset.embed, inner, { theme: 'dark', dnt: true, conversation: 'none' });
       if (!el) { inner.remove(); return; }
