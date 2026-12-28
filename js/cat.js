@@ -60,6 +60,45 @@
   io.observe(document.getElementById('who'));
   io.observe(document.querySelector('.den'));
 
+  // Little side-kittens peek out when someone has been reading without interacting.
+  const sideCats = ['left', 'right'].map(side => {
+    const el = document.createElement('div');
+    el.className = `side-kitten ${side}`;
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = peek;
+    document.body.append(el);
+    return el;
+  });
+  let idleTimer, hideTimer, lastSide = '';
+  const random = (min, max) => Math.random() * (max - min) + min;
+  function hideSideCats() {
+    sideCats.forEach(cat => cat.classList.remove('show'));
+    clearTimeout(hideTimer);
+  }
+  function schedulePeek(delay = random(19000, 34000)) {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      const side = Math.random() < .5 ? 'left' : 'right';
+      const cat = sideCats.find(el => el.classList.contains(side));
+      const top = lastSide === side ? random(22, 68) : random(18, 72);
+      cat.style.top = `clamp(110px, ${top}vh, calc(100vh - 150px))`;
+      lastSide = side;
+      cat.classList.add('show');
+      hideTimer = setTimeout(() => {
+        hideSideCats();
+        schedulePeek(random(26000, 46000));
+      }, 3600);
+    }, delay);
+  }
+  function resetPeekAfterActivity() {
+    hideSideCats();
+    schedulePeek();
+  }
+  ['pointermove', 'scroll', 'keydown', 'touchstart', 'click'].forEach(eventName => {
+    addEventListener(eventName, resetPeekAfterActivity, { passive: true });
+  });
+  schedulePeek(16000);
+
   // Pupils follow the pointer, one update per frame.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let x = 0, y = 0, queued = false;
