@@ -177,6 +177,17 @@ h2 [data-total-views] { font-variant-numeric: tabular-nums; }
 .buddy .say { position: absolute; right: 0; bottom: 100%; background: var(--cream); color: var(--dusk); font-weight: 700; padding: .25rem .7rem; border-radius: 12px; white-space: nowrap; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .buddy .say.show { opacity: 1; }
 
+/* Occasional side-kitten surprises while the page is idle */
+.side-kitten { position: fixed; top: 38vh; width: 112px; z-index: 8; opacity: 0; pointer-events: none; transition: transform .55s cubic-bezier(.2, 1.35, .4, 1), opacity .25s ease; }
+.side-kitten.left { left: 0; transform: translateX(-105%); }
+.side-kitten.right { right: 0; transform: translateX(105%); }
+.side-kitten.show { opacity: 1; transform: translateX(0); }
+.side-kitten svg { filter: drop-shadow(0 5px 8px rgb(0 0 0 / .28)); }
+.side-kitten.right svg { transform: scaleX(-1); }
+@media (max-width: 600px) {
+  .side-kitten { width: 76px; }
+}
+
 @media (max-width: 900px) {
   .hero, .buy-panel { grid-template-columns: 1fr; }
   .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
