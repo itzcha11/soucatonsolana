@@ -9,7 +9,8 @@ window.SOU = {
     { id: '2133040730478457123', date: '2026-12-16', title: 'Looking for a home', en: "I took in an abandoned kitten. It's a 4-month-old Siamese. I'm looking for an adoptive home. If you're interested, please contact me via DM. I'll make sure to find a suitable match for this kitten's happy future. Please help spread the word.", views: 79600000 },
     { id: '2134540216019149044', date: '2026-12-20', title: "Let's live together", en: "Nya-chan was a stray kitty. You must have been lonely all this time. But now that we love each other this much, we can't let each other go, can we? You're not alone anymore. Let's live together.", views: 35500000 },
     { id: '2135706169222308279', date: '2026-12-23', title: 'Sleeping like a log', en: "He was a stray cat. Since I started living with Sou-kun, Sou-kun has gradually been feeling more at ease and now sleeps like a log~", views: 11200000 },
-    { id: '2136416979242348552', date: '2026-12-25', title: 'First Christmas', en: "Our first Christmas since we started living with Sou-kun, who was once a stray cat. Merry Christmas to children around the world!", views: 23400000 }
+    { id: '2136416979242348552', date: '2026-12-25', title: 'First Christmas', en: "Our first Christmas since we started living with Sou-kun, who was once a stray cat. Merry Christmas to children around the world!", views: 23400000 },
+    { id: '2137529804727751045', date: '2026-12-28', title: 'Bedtime with Sou-kun', en: "Sou-kun. Shall we go to bed soon? You're sleepy now, aren't you?", views: 341900 }
   ],
 
   timeline: [
@@ -19,7 +20,8 @@ window.SOU = {
     { date: '2026-12-20', type: 'press', title: 'A job offer: secretary', text: 'Jiji Press reports that the mayor intends to make the kitten his "secretary".' },
     { date: '2026-12-21', type: 'post', title: 'A concert shout-out', text: 'The mayor thanks the performer Dorian for a message of support for the kitten.' },
     { date: '2026-12-23', type: 'post', title: 'Meet Sou-kun', text: 'Nya-chan has a new name, after Soja City, and now sleeps soundly.' },
-    { date: '2026-12-25', type: 'post', title: 'Merry Christmas', text: 'Their first Christmas together.' }
+    { date: '2026-12-25', type: 'post', title: 'Merry Christmas', text: 'Their first Christmas together.' },
+    { date: '2026-12-28', type: 'post', title: 'Time for bed', text: 'The mayor gently asks Sou-kun if he is sleepy and ready to go to bed.' }
   ],
 
   news: [
