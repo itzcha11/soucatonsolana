@@ -186,7 +186,7 @@ h2 [data-total-views] { font-variant-numeric: tabular-nums; }
 .side-kitten svg { display: block; width: 100%; filter: drop-shadow(0 5px 8px rgb(0 0 0 / .28)); }
 .side-kitten.left svg { transform: rotate(90deg); }
 .side-kitten.right svg { transform: rotate(-90deg) scaleX(-1); }
-.side-kitten-meow { position: absolute; z-index: 2; top: -22px; left: 62px; padding: 6px 11px; border: 2px solid #4b362e; border-radius: 14px 14px 14px 3px; background: #fff8e9; color: #4b362e; font: 700 13px/1.1 inherit; white-space: nowrap; box-shadow: 0 3px 8px rgb(0 0 0 / .18); opacity: 0; transform: scale(.7) translateY(8px); transition: opacity .2s ease .25s, transform .3s cubic-bezier(.2, 1.4, .4, 1) .25s; }
+.side-kitten-meow { position: absolute; z-index: 2; top: -22px; left: 62px; padding: 6px 11px; border: 2px solid #4b362e; border-radius: 14px 14px 14px 3px; background: #fff8e9; color: #4b362e; font: 700 13px/1.1 sans-serif; font-family: inherit; white-space: nowrap; box-shadow: 0 3px 8px rgb(0 0 0 / .18); opacity: 0; transform: scale(.7) translateY(8px); transition: opacity .2s ease .25s, transform .3s cubic-bezier(.2, 1.4, .4, 1) .25s; }
 .side-kitten.right .side-kitten-meow { left: auto; right: 62px; border-radius: 14px 14px 3px 14px; }
 .side-kitten.show .side-kitten-meow { opacity: 1; transform: scale(1) translateY(0); }
 @media (max-width: 600px) {
