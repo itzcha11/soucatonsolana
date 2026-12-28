@@ -18,7 +18,7 @@
     <g class="breathe"><ellipse class="fur" cx="112" cy="102" rx="66" ry="32"/></g>
     <path class="seal" d="M28 90L30 56l24 20zM90 90l-2-34-24 20z"/>
     <circle class="fur" cx="59" cy="100" r="33"/><ellipse class="seal" cx="59" cy="110" rx="20" ry="17"/>
-    <path class="sleep-closed-eyes" d="M40 96q7 6 14 0M66 96q7 6 14 0" fill="none" stroke="#4b362e" stroke-width="3" stroke-linecap="round"/><g class="sleep-eyes"><ellipse cx="47" cy="96" rx="3" ry="3.5" fill="#93c9f2"/><ellipse cx="73" cy="96" rx="3" ry="3.5" fill="#93c9f2"/><ellipse cx="47" cy="97" rx="1.2" ry="2.2" fill="#17121a"/><ellipse cx="73" cy="97" rx="1.2" ry="2.2" fill="#17121a"/></g>
+    <path class="sleep-closed-eyes" d="M40 96q7 6 14 0M66 96q7 6 14 0" fill="none" stroke="#4b362e" stroke-width="3" stroke-linecap="round"/><g class="sleep-eyes"><ellipse cx="47" cy="96" rx="5" ry="6" fill="#93c9f2"/><ellipse cx="73" cy="96" rx="5" ry="6" fill="#93c9f2"/><ellipse cx="47" cy="97" rx="2" ry="3.5" fill="#17121a"/><ellipse cx="73" cy="97" rx="2" ry="3.5" fill="#17121a"/></g>
     <path class="pink" d="M54 106h10l-5 5z"/>
     <text class="zzz" x="98" y="48">z z</text></svg>`;
 
