@@ -65,7 +65,7 @@
     const el = document.createElement('div');
     el.className = `side-kitten ${side}`;
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = peek;
+    el.innerHTML = `<span class="side-kitten-meow">Meow!</span>${peek}`;
     document.body.append(el);
     return el;
   });
