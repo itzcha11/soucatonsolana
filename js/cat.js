@@ -22,7 +22,18 @@
     <path class="pink" d="M54 106h10l-5 5z"/>
     <text class="zzz" x="98" y="48">z z</text></svg>`;
 
-  document.querySelector('[data-sleeper]').innerHTML = sleeping;
+  const sleeper = document.querySelector('[data-sleeper]');
+  sleeper.innerHTML = `<button type="button" class="footer-cat-button sleeper-button" aria-label="Wake the sleeping kitten">
+    <span class="footer-cat-message" role="status">I'm sleeping!</span>
+    <span class="sleeper-art">${sleeping.replace('</svg>', '<path class="sleep-eyes" d="M40 96q7-5 14 0M66 96q7-5 14 0" fill="none" stroke="#4b362e" stroke-width="3" stroke-linecap="round"/></svg>')}</span>
+  </button>`;
+  const sleeperButton = sleeper.querySelector('button');
+  let sleeperTimer;
+  sleeperButton.addEventListener('click', () => {
+    sleeperButton.classList.add('awake', 'message-show');
+    clearTimeout(sleeperTimer);
+    sleeperTimer = setTimeout(() => sleeperButton.classList.remove('awake', 'message-show'), 2200);
+  });
 
   // Draped over the top of the "How to buy" card: head above the edge (y=104), arms hanging in front.
   const arm = x => `<rect class="fur" x="${x}" y="90" width="28" height="50" rx="14"/><ellipse class="seal" cx="${x + 14}" cy="134" rx="15" ry="12"/>`;
@@ -30,13 +41,25 @@
     <g transform="translate(0 -20)">${face}</g>${arm(46)}${arm(126)}</svg>`;
 
   // Footer: a kitten watching the moon, and a yarn ball to bat about.
-  document.querySelector('[data-watcher]').innerHTML = `<svg class="cat" viewBox="0 0 200 170" role="img" aria-label="A kitten sitting with its back turned, tail swishing">
-    <path class="sway" d="M128 152c46 8 62-18 46-46" fill="none" stroke="#4b362e" stroke-width="15" stroke-linecap="round"/>
-    <path class="fur" d="M72 82C60 100 48 122 50 144c1 16 18 22 50 22s49-6 50-22c2-22-10-44-22-62z"/>
-    <path class="seal" d="M63 52L57 4l38 28zM137 52l6-48-38 28z"/>
-    <path class="fur" d="M100 22c27 0 43 18 43 40 0 21-19 33-43 33S57 83 57 62c0-22 16-40 43-40z"/>
-    <path d="M100 24c-12 0-22 5-27 12 8 10 18 14 27 14s19-4 27-14c-5-7-15-12-27-12z" fill="#b99c80" opacity=".55"/>
-    <ellipse class="seal" cx="78" cy="162" rx="15" ry="7"/><ellipse class="seal" cx="122" cy="162" rx="15" ry="7"/></svg>`;
+  const watcher = document.querySelector('[data-watcher]');
+  watcher.innerHTML = `<button type="button" class="footer-cat-button watcher-button" aria-label="Say hello to the kitten">
+    <span class="footer-cat-message" role="status">Nyaa-chan!</span>
+    <svg class="cat" viewBox="0 0 200 170" role="img" aria-label="A kitten sitting with its back turned, tail swishing">
+      <path class="sway" d="M128 152c46 8 62-18 46-46" fill="none" stroke="#4b362e" stroke-width="15" stroke-linecap="round"/>
+      <path class="fur" d="M72 82C60 100 48 122 50 144c1 16 18 22 50 22s49-6 50-22c2-22-10-44-22-62z"/>
+      <path class="seal" d="M63 52L57 4l38 28zM137 52l6-48-38 28z"/>
+      <path class="fur" d="M100 22c27 0 43 18 43 40 0 21-19 33-43 33S57 83 57 62c0-22 16-40 43-40z"/>
+      <path d="M100 24c-12 0-22 5-27 12 8 10 18 14 27 14s19-4 27-14c-5-7-15-12-27-12z" fill="#b99c80" opacity=".55"/>
+      <ellipse class="seal" cx="78" cy="162" rx="15" ry="7"/><ellipse class="seal" cx="122" cy="162" rx="15" ry="7"/>
+    </svg>
+  </button>`;
+  const watcherButton = watcher.querySelector('button');
+  let watcherTimer;
+  watcherButton.addEventListener('click', () => {
+    watcherButton.classList.add('message-show');
+    clearTimeout(watcherTimer);
+    watcherTimer = setTimeout(() => watcherButton.classList.remove('message-show'), 1800);
+  });
   const yarn = document.querySelector('[data-yarn]');
   yarn.addEventListener('click', () => yarn.classList.toggle('rolled'));
 
