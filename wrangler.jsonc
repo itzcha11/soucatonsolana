@@ -1,0 +1,10 @@
+{
+  "name": "soucatonsolana",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-09-01",
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "REWARDS", "class_name": "Rewards" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Rewards"] }],
+  "observability": { "enabled": true },
+  "keep_vars": true
+}

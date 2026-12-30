@@ -234,3 +234,9 @@ h2 [data-total-views] { font-variant-numeric: tabular-nums; }
   .reel { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .reel .count { font-size: clamp(1.4rem, 2.5vw, 2.4rem); }
 }
+
+/* Holder rewards total */
+.rewards { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; padding: .9rem 1.2rem; border: 2px solid var(--gold); border-radius: 16px; }
+.rewards[hidden] { display: none; }
+.rewards strong { font: 750 2.2rem/1.1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
+.rewards small { color: var(--muted); }
