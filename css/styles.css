@@ -20,7 +20,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wra
 h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); margin-bottom: 1rem; }
 h3 { font-size: 1.3rem; }
 .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
-#videos.wrap { width: min(920px, 100% - 2.5rem); }
+#videos.wrap { width: min(1200px, 100% - 2.5rem); }
 section.wrap { padding-block: clamp(2rem, 4vw, 3rem); }
 #videos { padding-bottom: 1rem; }
 #timeline { padding-top: 1.5rem; }
@@ -89,6 +89,12 @@ h2 [data-total-views] { font-variant-numeric: tabular-nums; }
 .reel blockquote { margin: .6rem 0 1rem; }
 .reel blockquote p { margin: 0 0 .35rem; font-size: .95rem; line-height: 1.5; }
 .reel blockquote small { justify-self: start; font-size: .78rem; }
+/* color-scheme: normal stops a white box behind X's iframe on a dark page */
+.frame, .frame iframe { color-scheme: normal; }
+.frame { position: relative; height: 420px; overflow: hidden; }
+.frame .inner { position: absolute; top: 0; left: 50%; transform: translateX(-50%); transform-origin: top center; }
+.frame .twitter-tweet { margin: 0 !important; }
+.frame .fallback { position: absolute; inset: 0; display: grid; place-content: center; background: var(--raised); border-radius: 12px; }
 
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
 .filters button { padding: .4rem 1.1rem; background: none; color: var(--cream); border-color: var(--line); }
@@ -222,24 +228,5 @@ h2 [data-total-views] { font-variant-numeric: tabular-nums; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Posts: four to a row, with a shorter last row centred. Each post spans two of eight columns. */
-@media (min-width: 901px) {
-  .reel { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-  .reel li { grid-column: span 2; }
-  .reel li:nth-child(4n) { margin-right: 0; padding-right: 0; }
-  .reel li:nth-child(4n+1):last-child { grid-column: 4 / span 2; }
-  .reel li:nth-child(4n+1):nth-last-child(2) { grid-column: 3 / span 2; }
-  .reel li:nth-child(4n+1):nth-last-child(3) { grid-column: 2 / span 2; }
-}
-
-/* Posts: smaller, identical cards so both rows screenshot cleanly */
-.reel blockquote p { font-size: .88rem; }
-.reel .count { font-size: 2.1rem; }
-.shot { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 14px; background: var(--raised) url(../assets/logo-96.png) center / 40% no-repeat; }
-.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.shot span { position: absolute; z-index: 1; left: 10px; bottom: 10px; width: 38px; height: 38px; border-radius: 50%; background: rgb(20 16 24 / .75); }
-.shot span::after { content: ""; position: absolute; left: 15px; top: 11px; border: 8px solid transparent; border-left: 12px solid var(--cream); border-right: 0; }
-.player { width: min(440px, 94vw); max-height: 92vh; padding: 1rem; border: 1px solid var(--line); border-radius: 18px; background: var(--dusk); color: var(--cream); color-scheme: normal; text-align: center; }
-.player::backdrop { background: rgb(0 0 0 / .75); }
-.player iframe { color-scheme: normal; }
-@media (max-width: 600px) { .shot { max-width: 360px; } }
+/* Five posts to a row: end the gold line cleanly at the fifth */
+@media (min-width: 901px) { .reel li:nth-child(5n) { margin-right: 0; padding-right: 0; } }

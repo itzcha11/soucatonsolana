@@ -5,14 +5,14 @@
   const day = iso => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
   const postUrl = id => `https://x.com/${handle}/status/${id}`;
 
-  /* Posts: four to a row on a dated line */
+  /* Posts: all four side by side on a dated line */
   const shortDay = iso => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso));
   $('[data-posts]').innerHTML = posts.map(p => `
     <li>
       <time datetime="${p.date}">${shortDay(p.date)}</time>
       <span class="count" data-views="${p.id}">${compact(p.views)}</span><small>views</small>
       <blockquote><p>${p.en}</p><small>Translated from Japanese</small></blockquote>
-      <a class="shot" data-play="${p.id}" href="${postUrl(p.id)}" target="_blank" rel="noopener" aria-label="Play: ${p.title}"><span aria-hidden="true"></span></a>
+      <div class="frame" data-embed="${p.id}"><a class="fallback" href="${postUrl(p.id)}" target="_blank" rel="noopener">Watch on X</a></div>
     </li>`).join('');
 
   const ticker = () => {
@@ -21,56 +21,44 @@
   };
   ticker();
 
-  /* Cover pictures: every card gets the same square, cropped from the post's video or photo */
-  posts.forEach(async p => {
-    try {
-      const res = await fetch(`https://api.fxtwitter.com/status/${p.id}`, { signal: AbortSignal.timeout(8000) });
-      const data = await res.json();
-      const media = (data.tweet || data.status)?.media;
-      const src = media?.videos?.[0]?.thumbnail_url || media?.photos?.[0]?.url;
-      if (!src) return;
-      const img = new Image();
-      img.alt = '';
-      img.referrerPolicy = 'no-referrer';
-      img.onload = () => $(`[data-play="${p.id}"]`).prepend(img);
-      img.src = src;
-    } catch { /* the plain card still opens the post */ }
-  });
-
-  /* Clicking a card plays the official X post in a pop-up */
-  const player = document.createElement('dialog');
-  player.className = 'player';
-  player.innerHTML = '<button type="button" class="copy">Close</button><div></div>';
-  document.body.append(player);
-  const stage = player.querySelector('div');
-  player.querySelector('button').addEventListener('click', () => player.close());
-  player.addEventListener('click', e => { if (e.target === player) player.close(); });
-  player.addEventListener('close', () => stage.replaceChildren());
-
-  let widgets;
-  function loadWidgets() {
-    widgets ||= new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = 'https://platform.twitter.com/widgets.js';
-      s.onload = () => window.twttr.ready(t => resolve(t.widgets));
-      s.onerror = () => { widgets = null; reject(new Error('X unavailable')); };
-      document.head.append(s);
+  /* Official X embeds. All frames share one height; taller posts are shrunk to fit it. */
+  const MAX = 520;
+  function fit() {
+    const frames = [...document.querySelectorAll('.frame')];
+    const boxes = frames.map(frame => {
+      const inner = frame.querySelector('.inner');
+      if (!inner?.offsetHeight) return null;
+      const scale = Math.min(1, frame.clientWidth / inner.offsetWidth, MAX / inner.offsetHeight);
+      return { frame, inner, scale, height: inner.offsetHeight * scale };
+    }).filter(Boolean);
+    if (!boxes.length) return;
+    const tallest = Math.max(...boxes.map(b => b.height));
+    boxes.forEach(({ frame, inner, scale }) => {
+      frame.style.height = `${tallest}px`;
+      inner.style.transform = `translateX(-50%) scale(${scale})`;
     });
-    return widgets;
   }
-  document.querySelectorAll('[data-play]').forEach(card => card.addEventListener('click', async e => {
-    e.preventDefault();
-    const box = document.createElement('p');
-    box.innerHTML = `Loading from X. <a href="${card.href}" target="_blank" rel="noopener">Open the post instead</a>`;
-    stage.replaceChildren(box);
-    player.showModal();
-    try {
-      const holder = document.createElement('div');
-      stage.append(holder);
-      const el = await (await loadWidgets()).createTweet(card.dataset.play, holder, { theme: 'dark', dnt: true, conversation: 'none' });
-      if (el) box.remove(); else holder.remove();
-    } catch { /* the link stays */ }
-  }));
+  const sizes = new ResizeObserver(fit);
+
+  const lazy = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    lazy.disconnect();
+    const s = document.createElement('script');
+    s.src = 'https://platform.twitter.com/widgets.js';
+    s.async = true;
+    s.onload = () => window.twttr.ready(t => document.querySelectorAll('[data-embed]').forEach(async frame => {
+      const inner = document.createElement('div');
+      inner.className = 'inner';
+      inner.style.width = `${Math.max(250, Math.min(400, frame.clientWidth))}px`;
+      frame.append(inner);
+      const el = await t.widgets.createTweet(frame.dataset.embed, inner, { theme: 'dark', dnt: true, conversation: 'none' });
+      if (!el) { inner.remove(); return; }
+      frame.querySelector('.fallback').remove();
+      sizes.observe(inner);
+    }));
+    document.head.append(s);
+  }, { rootMargin: '600px' });
+  lazy.observe($('#videos'));
 
   /* Live counts, with a short count-up when a number changes */
   const current = Object.fromEntries(posts.map(p => [p.id, p.views]));
