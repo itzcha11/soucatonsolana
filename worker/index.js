@@ -11,6 +11,9 @@ const SOL_QUOTES = ['So11111111111111111111111111111111111111112', '111111111111
 const EVENT = [228, 69, 165, 46, 81, 203, 154, 29, 227, 190, 215, 206, 176, 180, 165, 132];
 const BATCH = 30; // stays under the free plan's 50 requests per run
 
+// Secret names are case-sensitive, so accept either spelling.
+const apiKey = env => (env.HELIUS_API_KEY || env.helius_api_key || '').trim();
+
 const ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 function decode58(text) {
   let n = 0n;
@@ -59,7 +62,7 @@ export class Rewards extends DurableObject {
   }
 
   async rpc(method, params) {
-    const url = this.env.RPC_URL || `https://mainnet.helius-rpc.com/?api-key=${this.env.HELIUS_API_KEY}`;
+    const url = this.env.RPC_URL || `https://mainnet.helius-rpc.com/?api-key=${apiKey(this.env)}`;
     await new Promise(r => setTimeout(r, 120)); // free plans limit requests per second
     const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
     const body = await res.json();
@@ -138,7 +141,7 @@ export class Rewards extends DurableObject {
 export default {
   async fetch(request, env) {
     if (new URL(request.url).pathname !== '/api/rewards') return env.ASSETS.fetch(request);
-    if (!env.HELIUS_API_KEY && !env.RPC_URL) return Response.json({ ready: false });
+    if (!apiKey(env) && !env.RPC_URL) return Response.json({ ready: false });
     return env.REWARDS.get(env.REWARDS.idFromName('sou')).fetch(request);
   }
 };
