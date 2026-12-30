@@ -228,5 +228,9 @@ h2 [data-total-views] { font-variant-numeric: tabular-nums; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Five posts to a row: end the gold line cleanly at the fifth */
-@media (min-width: 901px) { .reel li:nth-child(5n) { margin-right: 0; padding-right: 0; } }
+/* Six posts on one row, using more of the screen. Narrow columns shrink the embeds to fit. */
+@media (min-width: 901px) {
+  #videos.wrap { width: min(1440px, 100% - 2.5rem); }
+  .reel { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .reel .count { font-size: clamp(1.4rem, 2.5vw, 2.4rem); }
+}
