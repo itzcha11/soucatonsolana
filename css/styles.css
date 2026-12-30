@@ -235,8 +235,12 @@ h2 [data-total-views] { font-variant-numeric: tabular-nums; }
   .reel .count { font-size: clamp(1.4rem, 2.5vw, 2.4rem); }
 }
 
-/* Holder rewards total */
-.rewards { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; padding: .9rem 1.2rem; border: 2px solid var(--gold); border-radius: 16px; }
+/* One quiet box: rewards total on top, contract address under it */
+.token { grid-column: 1 / -1; justify-self: start; max-width: 100%; border: 1px solid var(--line); border-radius: 12px; }
+.token .ca { border: 0; }
+.rewards { padding: .8rem 1rem; border-bottom: 1px solid var(--line); }
 .rewards[hidden] { display: none; }
-.rewards strong { font: 750 2.2rem/1.1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
-.rewards small { color: var(--muted); }
+.rewards > span, .rewards small { display: block; font-size: .9rem; color: var(--muted); }
+.rewards p { margin: .15rem 0; font-variant-numeric: tabular-nums; }
+.rewards strong { font: 750 1.5rem/1.2 var(--display); }
+.rewards [data-usd] { color: var(--muted); }
