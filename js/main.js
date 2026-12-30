@@ -5,7 +5,7 @@
   const day = iso => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
   const postUrl = id => `https://x.com/${handle}/status/${id}`;
 
-  /* Posts: all four side by side on a dated line */
+  /* Posts: four to a row on a dated line */
   const shortDay = iso => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso));
   $('[data-posts]').innerHTML = posts.map(p => `
     <li>
@@ -22,7 +22,7 @@
   ticker();
 
   /* Official X embeds. All frames share one height; taller posts are shrunk to fit it. */
-  const MAX = 520;
+  const MAX = 640;
   function fit() {
     const frames = [...document.querySelectorAll('.frame')];
     const boxes = frames.map(frame => {

@@ -10,7 +10,8 @@ window.SOU = {
     { id: '2134540216019149044', date: '2026-12-20', title: "Let's live together", en: "Nya-chan was a stray kitty. You must have been lonely all this time. But now that we love each other this much, we can't let each other go, can we? You're not alone anymore. Let's live together.", views: 35500000 },
     { id: '2135706169222308279', date: '2026-12-23', title: 'Sleeping like a log', en: "He was a stray cat. Since I started living with Sou-kun, Sou-kun has gradually been feeling more at ease and now sleeps like a log~", views: 11200000 },
     { id: '2136416979242348552', date: '2026-12-25', title: 'First Christmas', en: "Our first Christmas since we started living with Sou-kun, who was once a stray cat. Merry Christmas to children around the world!", views: 23400000 },
-    { id: '2137529804727751045', date: '2026-12-28', title: 'Bedtime with Sou-kun', en: "Sou-kun. Shall we go to bed soon? You're sleepy now, aren't you?", views: 341900 }
+    { id: '2137529804727751045', date: '2026-12-28', title: 'Bedtime with Sou-kun', en: "Sou-kun. Shall we go to bed soon? You're sleepy now, aren't you?", views: 341900 },
+    { id: '2138210383110242581', date: '2026-12-30', title: 'Two days left in the year', en: "Only two days of the year left. Sou-kun, once an abandoned cat, let's spend a warm New Year holiday together this year.", views: 484300 }
   ],
 
   timeline: [
@@ -21,7 +22,8 @@ window.SOU = {
     { date: '2026-12-21', type: 'post', title: 'A concert shout-out', text: 'The mayor thanks the performer Dorian for a message of support for the kitten.' },
     { date: '2026-12-23', type: 'post', title: 'Meet Sou-kun', text: 'Nya-chan has a new name, after Soja City, and now sleeps soundly.' },
     { date: '2026-12-25', type: 'post', title: 'Merry Christmas', text: 'Their first Christmas together.' },
-    { date: '2026-12-28', type: 'post', title: 'Time for bed', text: 'The mayor gently asks Sou-kun if he is sleepy and ready to go to bed.' }
+    { date: '2026-12-28', type: 'post', title: 'Time for bed', text: 'The mayor gently asks Sou-kun if he is sleepy and ready to go to bed.' },
+    { date: '2026-12-30', type: 'post', title: 'A warm New Year together', text: 'With two days left in the year, the mayor tells Sou-kun they will spend a warm New Year holiday together.' }
   ],
 
   news: [
