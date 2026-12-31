@@ -29,8 +29,10 @@ window.SOU = {
   news: [
     { source: 'J-CAST News', date: '18 Dec 2026', lang: 'Japanese', title: '"Let the mayor keep him": the adoption appeal that backfired, nicely', url: 'https://www.j-cast.com/2026/12/18519948.html' },
     { source: 'Jiji Press', date: '20 Dec 2026', lang: 'Japanese', title: 'Rescued kitten is in line to be the mayor\'s "secretary"', url: 'https://www.jiji.com/jc/article?k=2026122000094&g=pol' },
+    { source: 'The Japan Times', date: '20 Dec 2026', lang: 'English', title: "'Purrfect' politics: Mayor in western Japan appoints rescued cat as 'secretary'", url: 'https://www.japantimes.co.jp/news/2026/12/20/japan/rescued-kitten-mayors-secretary/' },
     { source: 'Josei PRIME', date: '21 Dec 2026', lang: 'Japanese', title: 'The mayor decides to adopt, after helping rehome 68 cats', url: 'https://www.jprime.jp/articles/print/45335' },
     { source: 'ABEMA TIMES', date: 'December 2026', lang: 'Japanese', title: 'Mayor and Sou-kun appear live on air', url: 'https://times.abema.tv/articles/-/10300042' },
-    { source: 'Furrend', date: '23 Dec 2026', lang: 'English', title: 'Sou-kun: a profile of the kitten', url: 'https://furrend.xyz/sou-kun' }
+    { source: 'Furrend', date: '23 Dec 2026', lang: 'English', title: 'Sou-kun: a profile of the kitten', url: 'https://furrend.xyz/sou-kun' },
+    { source: 'The Sunday Guardian', date: '30 Dec 2026', lang: 'English', title: "Japan's cutest new government official is a rescued kitten: meet the mayor's four-legged 'personal secretary'", url: 'https://sundayguardianlive.com/trending/watch-viral-video-japan-cutest-new-government-official-is-a-rescued-kitten-meet-mayors-four-legged-personal-secretary-trending-news-342884/' }
   ]
 };
