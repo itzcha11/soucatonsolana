@@ -245,11 +245,10 @@ h2 [data-total-views] { font-variant-numeric: tabular-nums; }
 .rewards strong { font: 750 1.5rem/1.2 var(--display); }
 .rewards [data-usd] { color: var(--muted); }
 
-/* Link to the site's own X account: a round button */
-nav { align-items: center; }
-nav a.our-x { display: grid; place-content: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--cream); color: var(--dusk); font-size: 1.25rem; line-height: 1; transition: background .2s, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
-nav a.our-x:hover { background: var(--gold); transform: rotate(-10deg) scale(1.12); }
-@media (max-width: 600px) { nav { gap: .6rem; } nav a { font-size: .85rem; } nav a.our-x { width: 30px; height: 30px; font-size: 1.05rem; } }
+/* Link to the site's own X account: plain, like the other links. No size change on hover. */
+nav { align-items: center; overflow: visible; }
+nav a.our-x { font-size: 1.2rem; line-height: 1.4; }
+@media (max-width: 600px) { nav { gap: .5rem; } nav a { font-size: .85rem; } nav a.our-x { font-size: 1.05rem; } }
 
 /* Follow and community card, under "How to buy" */
 #join { padding-top: 0; }
