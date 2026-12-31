@@ -260,7 +260,6 @@ nav a.our-x:hover { color: var(--gold); }
 @media (max-width: 900px) { .join { grid-template-columns: 1fr; justify-items: center; text-align: center; } .join .actions { justify-content: center; } }
 
 /* Hovering the X gives it a small head tilt. */
-nav a.our-x:hover { border-color: transparent; }
 nav a.our-x:hover { animation: tilt .6s ease-in-out; }
 @keyframes tilt { 30% { rotate: -9deg; } 65% { rotate: 7deg; } }
 
