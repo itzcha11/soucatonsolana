@@ -250,3 +250,11 @@ nav { align-items: center; }
 nav a.our-x { display: grid; place-content: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--cream); color: var(--dusk); font-size: 1.25rem; line-height: 1; transition: background .2s, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
 nav a.our-x:hover { background: var(--gold); transform: rotate(-10deg) scale(1.12); }
 @media (max-width: 600px) { nav { gap: .6rem; } nav a { font-size: .85rem; } nav a.our-x { width: 30px; height: 30px; font-size: 1.05rem; } }
+
+/* Follow and community card, under "How to buy" */
+#join { padding-top: 0; }
+.join { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.25rem 1.75rem; padding: clamp(1.5rem, 3vw, 2rem); background: var(--raised); border-radius: 24px; }
+.join img { border-radius: 50%; }
+.join h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 .35rem; }
+.join p { margin: 0; color: var(--muted); }
+@media (max-width: 900px) { .join { grid-template-columns: 1fr; justify-items: center; text-align: center; } .join .actions { justify-content: center; } }
