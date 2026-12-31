@@ -244,3 +244,9 @@ h2 [data-total-views] { font-variant-numeric: tabular-nums; }
 .rewards p { margin: .15rem 0; font-variant-numeric: tabular-nums; }
 .rewards strong { font: 750 1.5rem/1.2 var(--display); }
 .rewards [data-usd] { color: var(--muted); }
+
+/* Days since Sou came home, under the coin */
+.home-days { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: 1.5rem 0 0; color: var(--muted); }
+.home-days[hidden] { display: none; }
+.home-days .cat { width: 76px; flex: none; }
+.home-days strong { font: 750 1.6rem var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
