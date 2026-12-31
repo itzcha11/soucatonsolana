@@ -33,6 +33,7 @@ window.SOU = {
     { source: 'Josei PRIME', date: '21 Dec 2026', lang: 'Japanese', title: 'The mayor decides to adopt, after helping rehome 68 cats', url: 'https://www.jprime.jp/articles/print/45335' },
     { source: 'ABEMA TIMES', date: 'December 2026', lang: 'Japanese', title: 'Mayor and Sou-kun appear live on air', url: 'https://times.abema.tv/articles/-/10300042' },
     { source: 'Furrend', date: '23 Dec 2026', lang: 'English', title: 'Sou-kun: a profile of the kitten', url: 'https://furrend.xyz/sou-kun' },
+    { source: 'NEXTA on X', date: '29 Dec 2026', lang: 'English', title: "Japan's cutest official has started his duties", url: 'https://x.com/nexta_tv/status/2137737871385567607' },
     { source: 'The Sunday Guardian', date: '30 Dec 2026', lang: 'English', title: "Japan's cutest new government official is a rescued kitten: meet the mayor's four-legged 'personal secretary'", url: 'https://sundayguardianlive.com/trending/watch-viral-video-japan-cutest-new-government-official-is-a-rescued-kitten-meet-mayors-four-legged-personal-secretary-trending-news-342884/' }
   ]
 };
