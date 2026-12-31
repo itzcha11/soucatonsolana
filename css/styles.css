@@ -247,8 +247,9 @@ h2 [data-total-views] { font-variant-numeric: tabular-nums; }
 
 /* Link to the site's own X account: plain, like the other links. No size change on hover. */
 nav { align-items: center; overflow: visible; }
-nav a.our-x { font-size: 1.2rem; line-height: 1.4; }
-@media (max-width: 600px) { nav { gap: .5rem; } nav a { font-size: .85rem; } nav a.our-x { font-size: 1.05rem; } }
+nav a.our-x { color: var(--cream); font-size: 1.75rem; line-height: 1; }
+nav a.our-x:hover { color: var(--gold); }
+@media (max-width: 600px) { nav { gap: .5rem; } nav a { font-size: .85rem; } nav a.our-x { font-size: 1.4rem; } }
 
 /* Follow and community card, under "How to buy" */
 #join { padding-top: 0; }
