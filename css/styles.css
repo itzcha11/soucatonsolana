@@ -263,3 +263,6 @@ nav a.our-x:hover { color: var(--gold); }
 nav a.our-x:hover { border-color: transparent; }
 nav a.our-x:hover { animation: tilt .6s ease-in-out; }
 @keyframes tilt { 30% { rotate: -9deg; } 65% { rotate: 7deg; } }
+
+/* Room for six toolbar items on phones */
+@media (max-width: 600px) { nav { gap: .35rem; } nav a { font-size: .8rem; } nav a.our-x { font-size: 1.15rem; } }
