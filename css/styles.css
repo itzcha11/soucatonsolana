@@ -244,3 +244,8 @@ h2 [data-total-views] { font-variant-numeric: tabular-nums; }
 .rewards p { margin: .15rem 0; font-variant-numeric: tabular-nums; }
 .rewards strong { font: 750 1.5rem/1.2 var(--display); }
 .rewards [data-usd] { color: var(--muted); }
+
+/* Link to the site's own X account */
+nav a.our-x { color: var(--cream); border: 2px solid var(--gold); border-radius: 999px; padding: .15rem .8rem; }
+nav a.our-x:hover { background: var(--gold); color: var(--dusk); }
+@media (max-width: 600px) { nav { gap: .6rem; } nav a { font-size: .85rem; } nav a.our-x { padding-inline: .55rem; } }
