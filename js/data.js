@@ -11,7 +11,8 @@ window.SOU = {
     { id: '2135706169222308279', date: '2026-12-23', title: 'Sleeping like a log', en: "He was a stray cat. Since I started living with Sou-kun, Sou-kun has gradually been feeling more at ease and now sleeps like a log~", views: 11200000 },
     { id: '2136416979242348552', date: '2026-12-25', title: 'First Christmas', en: "Our first Christmas since we started living with Sou-kun, who was once a stray cat. Merry Christmas to children around the world!", views: 23400000 },
     { id: '2137529804727751045', date: '2026-12-28', title: 'Bedtime with Sou-kun', en: "Sou-kun. Shall we go to bed soon? You're sleepy now, aren't you?", views: 341900 },
-    { id: '2138210383110242581', date: '2026-12-30', title: 'Two days left in the year', en: "Only two days of the year left. Sou-kun, once an abandoned cat, let's spend a warm New Year holiday together this year.", views: 484300 }
+    { id: '2138210383110242581', date: '2026-12-30', title: 'Two days left in the year', en: "Only two days of the year left. Sou-kun, once an abandoned cat, let's spend a warm New Year holiday together this year.", views: 484300 },
+    { id: '2138891428399092008', date: '2027-01-01', title: 'Happy New Year', en: "Sou-kun. Happy New Year~. Let's be happy this year.", views: 3500000 }
   ],
 
   timeline: [
@@ -23,7 +24,8 @@ window.SOU = {
     { date: '2026-12-23', type: 'post', title: 'Meet Sou-kun', text: 'Nya-chan has a new name, after Soja City, and now sleeps soundly.' },
     { date: '2026-12-25', type: 'post', title: 'Merry Christmas', text: 'Their first Christmas together.' },
     { date: '2026-12-28', type: 'post', title: 'Time for bed', text: 'The mayor gently asks Sou-kun if he is sleepy and ready to go to bed.' },
-    { date: '2026-12-30', type: 'post', title: 'A warm New Year together', text: 'With two days left in the year, the mayor tells Sou-kun they will spend a warm New Year holiday together.' }
+    { date: '2026-12-30', type: 'post', title: 'A warm New Year together', text: 'With two days left in the year, the mayor tells Sou-kun they will spend a warm New Year holiday together.' },
+    { date: '2027-01-01', type: 'post', title: 'Happy New Year', text: 'The mayor wishes Sou-kun a happy New Year and hopes they will be happy together this year.' }
   ],
 
   news: [

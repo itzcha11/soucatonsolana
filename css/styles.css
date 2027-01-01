@@ -228,11 +228,15 @@ h2 [data-total-views] { font-variant-numeric: tabular-nums; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Six posts on one row, using more of the screen. Narrow columns shrink the embeds to fit. */
+/* Posts: four on the top line, the rest centred underneath. Each post spans two of eight columns. */
 @media (min-width: 901px) {
-  #videos.wrap { width: min(1440px, 100% - 2.5rem); }
-  .reel { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .reel .count { font-size: clamp(1.4rem, 2.5vw, 2.4rem); }
+  #videos.wrap { width: min(980px, 100% - 2.5rem); }
+  .reel { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .reel li { grid-column: span 2; }
+  .reel li:nth-child(4n) { margin-right: 0; padding-right: 0; }
+  .reel li:nth-child(4n+1):last-child { grid-column: 4 / span 2; }
+  .reel li:nth-child(4n+1):nth-last-child(2) { grid-column: 3 / span 2; }
+  .reel li:nth-child(4n+1):nth-last-child(3) { grid-column: 2 / span 2; }
 }
 
 /* One quiet box: rewards total on top, contract address under it */
